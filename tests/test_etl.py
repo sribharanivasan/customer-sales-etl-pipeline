@@ -1,6 +1,10 @@
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 
 from etl import transform, load
 
@@ -13,7 +17,7 @@ class TestSalesETL(unittest.TestCase):
             "unit_price": "10.50", "region": "south"
         }]
         clean, rejected = transform(rows)
-        self.assertEqual(len(rejected), 0)
+        self.assertEqual(rejected, [])
         self.assertEqual(clean[0]["revenue"], 21.0)
         self.assertEqual(clean[0]["region"], "South")
 
